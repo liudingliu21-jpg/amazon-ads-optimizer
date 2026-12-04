@@ -176,10 +176,12 @@ export function DataPage() {
         Number(row.orders), row.data_scope === 'shared' ? '团队共享' : '个人独立',
       ]),
     ];
-    await writeXlsxFile(data, {
-      fileName: `amazon-ad-data-${new Date().toISOString().slice(0, 10)}.xlsx`,
+    const workbook = writeXlsxFile(data, {
       sheet: '广告明细',
-    } as never);
+    });
+    await workbook.toFile(
+      `amazon-ad-data-${new Date().toISOString().slice(0, 10)}.xlsx`,
+    );
   }
 
   if (!canAccess(access, 'ad_data')) return <NoAccess feature="广告数据总表" />;
