@@ -184,7 +184,10 @@ export function AuthCallbackPage() {
 
   useEffect(() => {
     async function exchange() {
-      const params = new URLSearchParams(window.location.search);
+      const hashQuery = window.location.hash.split('?')[1] ?? '';
+      const topParams = new URLSearchParams(window.location.search);
+      const hashParams = new URLSearchParams(hashQuery);
+      const params = topParams.get('code') ? topParams : hashParams;
       const code = params.get('code');
       const next = params.get('next');
       if (!code) {
