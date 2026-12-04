@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head><meta charset="UTF-8" /><title>页面跳转中</title></head>
+  <body>
+    <script>
+      const parts = window.location.pathname.split('/').filter(Boolean);
+      const repo = parts.shift() || '';
+      const base = repo.endsWith('.github.io') ? '/' : `/${repo}/`;
+      const route = parts.join('/');
+      window.location.replace(`${base}#/${route}${window.location.search}${window.location.hash}`);
+    </script>
+  </body>
+</html>
